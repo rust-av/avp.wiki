@@ -18,13 +18,27 @@
   # cargo run ../matroska/assets/bbb-vp9-opus.webm
   ```
 
-The [gentoo](https://gentoo.org) users may have to issue:
+### Gentoo
+
+[Gentoo](https://gentoo.org) provides a mean to install multiple clang implementation, in order to tell `rust-bindgen` which one is the one to use the `LIBCLANG_PATH` has to be set:
+
 ```
-export LIBCLANG_PATH="/usr/lib/llvm/5/lib64"
+# export LIBCLANG_PATH="/usr/lib/llvm/5/lib64"
 ```
 
-or similar.
+#### Dependencies
+Gentoo provides all the dependencies:
+```
+# emerge sdl2 opus libvpx clang
+```
 
+### Ubuntu
+[Ubuntu](https://ubuntu.org) normally provides just a single `libclang.so` so `LIBCLANG_PATH` can remain unset.
+
+#### Dependencies
+```
+apt install libsdl2-dev libopus-dev libvpx-dev clang
+```
 
 [1]: https://www.webmproject.org/
 [2]: https://opus-codec.org
